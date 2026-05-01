@@ -7,6 +7,7 @@ import { Download, Trash2, Clock, History } from 'lucide-react';
 import { getSessionHistory, deleteSession, clearHistory, SessionRecord } from '@/services/sessionHistory';
 import { generateReport } from '@/services/reportGenerator';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTheme } from 'next-themes';
 
 const riskColors: Record<string, string> = {
   LOW: 'bg-accent/20 text-accent border-accent/30',
@@ -17,6 +18,7 @@ const riskColors: Record<string, string> = {
 export function SessionHistoryPanel({ refreshKey }: { refreshKey?: number }) {
   const [records, setRecords] = useState<SessionRecord[]>([]);
   const [loadingId, setLoadingId] = useState<string | null>(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     setRecords(getSessionHistory());
@@ -25,7 +27,7 @@ export function SessionHistoryPanel({ refreshKey }: { refreshKey?: number }) {
   const handleRedownload = async (record: SessionRecord) => {
     setLoadingId(record.id);
     try {
-      await generateReport(record.snapshot);
+      await generateReport(record.snapshot, (theme as 'light' | 'dark') || 'dark');
     } finally {
       setLoadingId(null);
     }

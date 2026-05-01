@@ -12,12 +12,14 @@ import { SessionHistoryPanel } from '@/components/dashboard/SessionHistoryPanel'
 import { generateReport } from '@/services/reportGenerator';
 import { saveSession } from '@/services/sessionHistory';
 import { motion } from 'framer-motion';
+import { useTheme } from 'next-themes';
 
 const Index = () => {
   const session = useEEGSession();
   const [uploadOpen, setUploadOpen] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<string | null>(null);
   const [historyKey, setHistoryKey] = useState(0);
+  const { theme } = useTheme();
 
   const fadeIn = {
     initial: { opacity: 0, y: 12 },
@@ -40,7 +42,8 @@ const Index = () => {
     }
     setReportLoading(true);
     try {
-      await generateReport(session);
+      // Pass the current theme or default to dark
+      await generateReport(session, (theme as 'light' | 'dark') || 'dark');
     } finally {
       setReportLoading(false);
     }

@@ -6,6 +6,65 @@
 
 @layer base {
   :root {
+    /* Pearl white light theme */
+    --background: 180 5% 96%;
+    --foreground: 225 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 30% 12%;
+
+    --primary: 180 100% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 300 80% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 180 10% 90%;
+    --muted-foreground: 225 15% 40%;
+
+    --accent: 160 80% 40%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 80% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 10% 75%;
+    --input: 180 10% 75%;
+    --ring: 180 100% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom neuro tokens - darker for light mode */
+    --neon-cyan: 180 80% 35%;
+    --neon-magenta: 300 70% 45%;
+    --neon-green: 160 80% 30%;
+    --neon-amber: 40 90% 45%;
+    --neon-red: 0 80% 45%;
+
+    --glass-bg: 180 10% 98% / 0.9;
+    --glass-border: 180 20% 75% / 0.8;
+    --glass-blur: 16px;
+
+    --glow-cyan: 0 0 15px hsl(180 80% 35% / 0.15);
+    --glow-magenta: 0 0 15px hsl(300 70% 45% / 0.15);
+    --glow-green: 0 0 15px hsl(160 80% 30% / 0.15);
+    --glow-amber: 0 0 15px hsl(40 90% 45% / 0.15);
+    --glow-red: 0 0 15px hsl(0 80% 45% / 0.15);
+
+    --sidebar-background: 180 10% 96%;
+    --sidebar-foreground: 225 30% 12%;
+    --sidebar-primary: 180 100% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 10% 90%;
+    --sidebar-accent-foreground: 225 30% 12%;
+    --sidebar-border: 180 10% 88%;
+    --sidebar-ring: 180 100% 35%;
+  }
+
+  .dark {
     --background: 225 30% 6%;
     --foreground: 200 20% 90%;
 
@@ -34,9 +93,6 @@
     --input: 225 20% 18%;
     --ring: 180 100% 50%;
 
-    --radius: 0.75rem;
-
-    /* Custom neuro tokens */
     --neon-cyan: 180 100% 50%;
     --neon-magenta: 300 80% 55%;
     --neon-green: 160 80% 45%;

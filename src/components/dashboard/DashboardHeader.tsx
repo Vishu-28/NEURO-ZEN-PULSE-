@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { StatusIndicator } from './StatusIndicator';
 import { Activity, Play, Square, Upload, Download, FileSpreadsheet } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 interface DashboardHeaderProps {
   isConnected: boolean;
@@ -53,7 +54,8 @@ export function DashboardHeader({
         )}
       </div>
 
-      <div className="flex gap-2 flex-wrap">
+      <div className="flex gap-2 flex-wrap items-center">
+        <ThemeToggle />
         {!isConnected && (
           <Button size="sm" onClick={onConnect} className="font-mono text-xs gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90">
             <Activity className="h-3.5 w-3.5" /> Connect Muse

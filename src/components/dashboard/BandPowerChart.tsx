@@ -27,16 +27,17 @@ export function BandPowerChart({ data }: BandPowerChartProps) {
                 <stop offset="95%" stopColor="hsl(160, 80%, 45%)" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(225, 20%, 18%)" />
-            <XAxis dataKey="time" stroke="hsl(220, 15%, 55%)" tick={{ fontSize: 10 }} />
-            <YAxis stroke="hsl(220, 15%, 55%)" tick={{ fontSize: 10 }} domain={[0, 1]} />
+            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+            <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 10 }} />
+            <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 10 }} domain={[0, 1]} />
             <Tooltip
               contentStyle={{
-                backgroundColor: 'hsl(225, 25%, 10%)',
-                border: '1px solid hsl(225, 20%, 25%)',
+                backgroundColor: 'hsl(var(--card))',
+                border: '1px solid hsl(var(--border))',
                 borderRadius: '8px',
                 fontSize: 11,
                 fontFamily: 'JetBrains Mono',
+                color: 'hsl(var(--foreground))',
               }}
             />
             <Area type="monotone" dataKey="theta" stroke="hsl(300, 80%, 55%)" fill="url(#thetaGrad)" strokeWidth={2} name="Theta" />

@@ -13,16 +13,17 @@ export function EmotionTimeline({ data }: EmotionTimelineProps) {
       <div className="h-48">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="hsl(225, 20%, 18%)" />
-            <XAxis dataKey="time" stroke="hsl(220, 15%, 55%)" tick={{ fontSize: 10 }} />
-            <YAxis stroke="hsl(220, 15%, 55%)" tick={{ fontSize: 10 }} domain={[-1, 1]} />
+            <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+            <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 10 }} />
+            <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fontSize: 10 }} domain={[-1, 1]} />
             <Tooltip
               contentStyle={{
-                backgroundColor: 'hsl(225, 25%, 10%)',
-                border: '1px solid hsl(225, 20%, 25%)',
+                backgroundColor: 'hsl(var(--card))',
+                border: '1px solid hsl(var(--border))',
                 borderRadius: '8px',
                 fontSize: 11,
                 fontFamily: 'JetBrains Mono',
+                color: 'hsl(var(--foreground))',
               }}
             />
             <Line type="monotone" dataKey="valence" stroke="hsl(180, 100%, 50%)" strokeWidth={2} dot={false} name="Valence" />
